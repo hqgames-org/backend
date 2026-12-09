@@ -1,6 +1,1 @@
 .env
-compose.yaml
-certbot/
-Dockerfile
-dockerfile.node
-hqgames-ssl.conf
