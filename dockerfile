@@ -71,7 +71,8 @@ RUN a2enmod ssl
 COPY ./config/hqgames-ssl.conf /etc/apache2/sites-available/hqgames-ssl.conf
 RUN a2dissite 000-default && a2ensite hqgames-ssl
 
-EXPOSE 443
+# EXPOSE 443
+EXPOSE 80
 
 # Ejecutamos la preparación de carpetas, permisos y el arranque de Apache en el momento de levantar el contenedor
 CMD bash -c "mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache bootstrap/cache database \
