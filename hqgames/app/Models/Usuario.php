@@ -12,7 +12,7 @@ use Illuminate\Notifications\Notifiable;
 
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
-
+#[Table('usuarios')]
 class Usuario extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
@@ -28,7 +28,7 @@ class Usuario extends Authenticatable
         'password',
         'remember_token',
     ];
-    
+
     /**
      * Get the attributes that should be cast.
      *

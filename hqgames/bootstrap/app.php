@@ -13,8 +13,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->redirectTo(
-            guests: 'iniciar-sesion',
-            users: 'principal'
+            guests: '/iniciar-sesion',
+            users: '/principal'
         );
     })
     ->withExceptions(function (Exceptions $exceptions): void {
