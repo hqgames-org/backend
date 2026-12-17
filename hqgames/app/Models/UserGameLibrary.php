@@ -2,20 +2,17 @@
 
 namespace App\Models;
 
+use Illuminate\Console\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+#[Fillable(['is_favorite','video_game_id','hours_played'])]
+#[Hidden(['user_id'])]
+#[Table(timestamps: false)]
 class UserGameLibrary extends Model
 {
-    public $timestamps = false;
-
-    protected $fillable = [
-        'user_id',
-        'video_game_id',
-        'hours_played',
-        'is_favorite',
-    ];
-
     protected function casts(): array
     {
         return [

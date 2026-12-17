@@ -2,20 +2,12 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-
+#[Fillable(['content', 'created_at', 'user_id', 'review_id',])]
 class Comment extends Model
 {
-    public $timestamps = false;
-
-    protected $fillable = [
-        'content',
-        'created_at',
-        'user_id',
-        'review_id',
-    ];
-
     protected function casts(): array
     {
         return [

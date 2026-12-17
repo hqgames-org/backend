@@ -2,17 +2,15 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+#[Hidden(['igdb_id'])]
+#[Table(timestamps: false)]
 class VideoGame extends Model
 {
-    public $timestamps = false;
-
-    protected $fillable = [
-        'igdb_id',
-    ];
-
     public function reviewBombings(): HasMany
     {
         return $this->hasMany(ReviewBombing::class);

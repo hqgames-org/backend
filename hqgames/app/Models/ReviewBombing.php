@@ -2,24 +2,16 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+#[Hidden(['start_date','end_date','locked_max_score','is_active','description','administrator_id','video_game_id',])]
+#[Table(timestamps: false)]
 class ReviewBombing extends Model
 {
-    public $timestamps = false;
-
-    protected $fillable = [
-        'start_date',
-        'end_date',
-        'locked_max_score',
-        'is_active',
-        'description',
-        'administrator_id',
-        'video_game_id',
-    ];
-
     protected function casts(): array
     {
         return [
