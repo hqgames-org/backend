@@ -4,13 +4,15 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name','email','password','password','remember_token'])]
-#[Hidden(['role','steam_id',])]
+#[Fillable(['name','email','password'])]
+#[Hidden(['role','password','steam_id','remember_token'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
